@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Variáveis CSS */
+        :root {
+            --cor-principal: #007bff; 
+            --cor-secundaria: #0056b3; 
+            --cor-fundo-claro: #f4f7f9; 
+            --cor-card-claro: #ffffff; 
+            --cor-texto-escuro: #333333; 
+            --cor-texto-fraco: #6c757d; 
+            --sombra-card: 0 4px 12px rgba(0, 0, 0, 0.1); 
+            --borda-raio: 10px;
+        }
+
+        /* Estilos Globais */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--cor-fundo-claro);
+            color: var(--cor-texto-escuro);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        
+        /* Header/Navegação */
+        .header {
+            background-color: var(--cor-card-claro);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--cor-principal);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        .header h1 {
+            color: var(--cor-principal);
+            font-size: 1.8em;
+            margin: 0;
+        }
+        .user-info {
+            color: var(--cor-texto-escuro);
+            font-size: 0.95em;
+        }
+        .user-info a {
+            color: var(--cor-secundaria);
+            text-decoration: none;
+            font-weight: 600;
+            margin-left: 15px;
+        }
+        .user-info a:hover {
+            text-decoration: underline;
+        }
+
+        /* Layout Principal do Dashboard */
+        .dashboard-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 30px auto;
+            display: grid;
+            grid-template-columns: 1fr 2fr; 
+            gap: 30px;
+        }
+
+        /* Estilo dos Cards */
+        .card {
+            background-color: var(--cor-card-claro);
+            padding: 30px;
+            border-radius: var(--borda-raio);
+            box-shadow: var(--sombra-card);
+            margin-bottom: 20px;
+        }
+        .card h2 {
+            color: var(--cor-principal);
+            border-bottom: 1px solid #e9ecef;
+            padding-bottom: 10px;
+            margin-top: 0;
+            font-size: 1.6em; /* Aumentado um pouco */
+        }
+
+        /* Formulário com Labels Acessíveis */
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: var(--cor-texto-escuro);
+            font-size: 0.9em;
+        }
+        input[type="text"], input[type="time"], input[type="submit"], input[type="date"] {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--cor-fundo-claro);
+            border: 1px solid #ced4da;
+            border-radius: var(--borda-raio);
+            color: var(--cor-texto-escuro);
+            box-sizing: border-box;
+            margin-top: 0px; 
+            transition: border-color 0.3s;
+        }
+        input[type="text"]:focus, input[type="time"]:focus, input[type="date"]:focus {
+            border-color: var(--cor-principal);
+            outline: none;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+        }
+        input[type="submit"] {
+            background-color: var(--cor-principal);
+            color: var(--cor-card-claro);
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            border: none;
+        }
+        input[type="submit"]:hover {
+            background-color: var(--cor-secundaria);
+            transform: translateY(-1px);
+        }
+
+        /* Lista de Consultas*/
+        .consulta-item {
+            background-color: var(--cor-fundo-claro);
+            padding: 18px;
+            border-radius: var(--borda-raio);
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 5px solid var(--cor-principal);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+        .consulta-info strong {
+            color: var(--cor-secundaria);
+            display: block;
+            margin-bottom: 5px;
+            font-size: 1.1em;
+        }
+        .consulta-info span {
+            color: var(--cor-texto-fraco);
+            font-size: 0.8em;
+        }
+
+        /* Ações (Mais visíveis) */
+        .consulta-actions button {
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-size: 0.85em;
+            font-weight: 600;
+            cursor: pointer;
+            margin-left: 10px;
+            transition: opacity 0.2s;
+        }
+        .consulta-actions button.reagendar { 
+            background-color: #ffc107; 
+            color: var(--cor-texto-escuro);
+            border: 1px solid #ffc107;
+        } 
+        .consulta-actions button.cancelar { 
+            background-color: #dc3545; 
+            color: white; 
+            border: 1px solid #dc3545;
+        } 
+        .consulta-actions button:hover {
+            opacity: 0.85;
+        }
+
+        /* Modal */
+        .modal {
+            display: none; 
+            position: fixed;
+            z-index: 10;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.5);
+            padding-top: 60px;
+        }
+        .modal-content {
+            background-color: var(--cor-card-claro);
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: var(--borda-raio);
+            width: 80%; 
+            max-width: 400px;
+            box-shadow: var(--sombra-card);
+            position: relative;
+        }
+        .modal-content h3 {
+            color: var(--cor-principal);
+            margin-top: 0;
+            border-bottom: 1px solid #e9ecef;
+            padding-bottom: 10px;
+        }
+        .close-btn {
+            color: var(--cor-texto-fraco);
+            float: right;
+            font-size: 32px;
+            font-weight: normal;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        /* Opções Extras */
+        .opcoes-extras {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .opcoes-extras button, .opcoes-extras a {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--cor-principal);
+            border-radius: var(--borda-raio);
+            background: none;
+            color: var(--cor-principal);
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .opcoes-extras button:hover, .opcoes-extras a:hover {
+            background-color: rgba(0, 123, 255, 0.1);
+        }
+
+        /* Mensagens Flash */
+        .flash-messages {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        .flash {
+            padding: 10px 20px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            font-weight: 600;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            min-width: 250px;
+            color: white;
+        }
+        .flash.success { background-color: #28a745; }
+        .flash.error { background-color: #dc3545; }
+        .flash.warning { background-color: #ffc107; color: var(--cor-texto-escuro); }
+        .flash.info { background-color: #17a2b8; }
+
+        /* Responsividade */
+        @media (max-width: 900px) {
+            .dashboard-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="flash-messages">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category if category != 'message' else 'info' }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <header class="header">
+        <h1>Health<span style="color: var(--cor-texto-escuro);">Sync</span> | Painel do Paciente</h1>
+        <div class="user-info">
+            Olá, <strong>{{ primeiro_nome }}</strong> 
+            <a href="{{ url_for('logout') }}">Sair</a>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        
+        <div class="sidebar">
+            
+            <div class="card">
+                <h2>Agendamento de Consulta</h2>
+                <form action="{{ url_for('agendar_consulta') }}" method="post">
+                    <div class="form-group">
+                        <label for="data_consulta">Data da Consulta (DD/MM/AAAA)</label>
+                        <input type="text" id="data_consulta" name="data_consulta" placeholder="DD/MM/AAAA" required 
+                            pattern="\d{2}/\d{2}/\d{4}" title="Use o formato DD/MM/AAAA e ano >= 2025.">
+                    </div>
+                    <div class="form-group">
+                        <label for="hora_consulta">Hora da Consulta (HH:MM)</label>
+                        <input type="text" id="hora_consulta" name="hora_consulta" placeholder="HH:MM" required 
+                            pattern="\d{2}:\d{2}" title="Use o formato HH:MM (00:00 - 23:59).">
+                    </div>
+                    <input type="submit" value="Confirmar Agendamento">
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Ferramentas e Relatórios</h2>
+                <div class="opcoes-extras">
+                    <form action="{{ url_for('exportar_consultas_json') }}" method="post">
+                        <button type="submit">Exportar Histórico de Consultas (JSON)</button>
+                    </form>
+                    
+                    <a href="{{ url_for('consultar_feriados_api') }}">Consultar Feriados Nacionais</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="consultas-list">
+            <div class="card">
+                <h2>Minhas Consultas</h2>
+                
+                {% if consultas %}
+                    {% for consulta in consultas %}
+                        <div class="consulta-item">
+                            <div class="consulta-info">
+                                <span>Agendamento ID: {{ consulta.id_db }}</span>
+                                <strong>{{ consulta.data }} às {{ consulta.hora }}</strong>
+                            </div>
+                            <div class="consulta-actions">
+                                <button class="reagendar" onclick="openModal('{{ consulta.id_db }}', '{{ consulta.data }}', '{{ consulta.hora }}')">
+                                    Reagendar
+                                </button>
+                                
+                                <form action="{{ url_for('cancelar_consulta', id_consulta_db=consulta.id_db) }}" method="post" style="display: inline;" 
+                                        onsubmit="return confirm('Tem certeza que deseja cancelar a consulta agendada para {{ consulta.data }} às {{ consulta.hora }}?')">
+                                    <button type="submit" class="cancelar">
+                                        Cancelar
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p style="color: var(--cor-texto-fraco);">Nenhuma consulta agendada. Use o formulário de agendamento ao lado para começar.</p>
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+
+    <div id="reagendarModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h3>Reagendar Consulta</h3>
+            <form id="reagendarForm" method="post">
+                <input type="hidden" id="modal_id_db" name="id_consulta_db">
+                
+                <div class="form-group">
+                    <label for="nova_data">Nova Data (DD/MM/AAAA)</label>
+                    <input type="text" id="nova_data" name="nova_data" required placeholder="DD/MM/AAAA"
+                        pattern="\d{2}/\d{2}/\d{4}" title="Use o formato DD/MM/AAAA e ano >= 2025.">
+                </div>
+                
+                <div class="form-group">
+                    <label for="nova_hora">Nova Hora (HH:MM)</label>
+                    <input type="text" id="nova_hora" name="nova_hora" required placeholder="HH:MM"
+                        pattern="\d{2}:\d{2}" title="Use o formato HH:MM (00:00 - 23:59).">
+                </div>
+                
+                <input type="submit" value="Confirmar Reagendamento">
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Função para abrir o Modal e preencher os dados
+        function openModal(id_db, data_atual, hora_atual) {
+            const modal = document.getElementById('reagendarModal');
+            const form = document.getElementById('reagendarForm');
+            
+            form.action = "{{ url_for('reagendar_consulta', id_consulta_db=0) }}".replace('/0', '/' + id_db);
+            
+            document.getElementById('nova_data').value = data_atual;
+            document.getElementById('nova_hora').value = hora_atual;
+
+            modal.style.display = "block";
+        }
+
+        // Função para fechar o Modal
+        function closeModal() {
+            document.getElementById('reagendarModal').style.display = "none";
+        }
+
+        // Fecha o modal se o usuário clicar fora dele
+        window.onclick = function(event) {
+            const modal = document.getElementById('reagendarModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>

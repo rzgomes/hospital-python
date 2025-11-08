@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Variáveis CSS para um tema Light profissional (Hospital) */
+        :root {
+            --cor-principal: #007bff; /* Azul Profissional (Saúde) */
+            --cor-secundaria: #0056b3; /* Azul mais escuro para hover */
+            --cor-fundo-claro: #f4f7f9; /* Fundo Levemente Acinzentado */
+            --cor-card-claro: #ffffff; /* Card Branco Puro */
+            --cor-texto-escuro: #333333; /* Texto principal escuro */
+            --cor-texto-fraco: #6c757d; /* Texto secundário/placeholder */
+            --sombra-card: 0 4px 12px rgba(0, 0, 0, 0.1); /* Sombra suave */
+            --borda-raio: 10px;
+        }
+
+        /* Reset Básico e Fontes */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--cor-fundo-claro);
+            color: var(--cor-texto-escuro);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Layout Principal */
+        .main-container {
+            display: flex;
+            width: 85%;
+            max-width: 1200px;
+            margin: 50px auto;
+            gap: 40px;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap; 
+        }
+
+        /* Seção de Apresentação (Mais Hospitalar) */
+        .apresentacao {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+        }
+
+        .apresentacao h1 {
+            font-size: 3em;
+            color: var(--cor-principal);
+            font-weight: 700;
+            margin-bottom: 0.1em;
+        }
+
+        .apresentacao h2 {
+            font-size: 1.6em;
+            font-weight: 400;
+            margin-top: 0;
+            color: var(--cor-texto-escuro);
+        }
+
+        .apresentacao p {
+            margin-top: 25px;
+            font-size: 1.1em;
+            color: var(--cor-texto-fraco);
+            border-left: 3px solid var(--cor-principal);
+            padding-left: 15px;
+            line-height: 1.8;
+        }
+        
+        /* Lista de Vantagens (Limpas) */
+        .apresentacao ul {
+            list-style: none; 
+            padding: 0; 
+            margin-top: 30px;
+        }
+
+        .apresentacao li {
+            margin-bottom: 12px; 
+            color: var(--cor-principal); 
+            font-weight: 600; 
+            font-size: 1.05em;
+        }
+        
+        /* Formulário (Login/Cadastro) */
+        .form-area {
+            flex: 1;
+            min-width: 300px;
+            background-color: var(--cor-card-claro);
+            padding: 30px 40px;
+            border-radius: var(--borda-raio);
+            box-shadow: var(--sombra-card);
+            border: 1px solid rgba(0, 123, 255, 0.1); /* Borda sutil */
+        }
+
+        .form-area h3 {
+            font-size: 1.8em;
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--cor-principal);
+            border-bottom: 2px solid var(--cor-secundaria);
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--cor-fundo-claro);
+            border: 1px solid #ced4da; /* Borda cinza suave */
+            border-radius: var(--borda-raio);
+            color: var(--cor-texto-escuro);
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus, input[type="password"]:focus {
+            border-color: var(--cor-principal);
+            outline: none;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+        }
+
+        /* Botões Estilizados */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: var(--borda-raio);
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            margin-top: 10px;
+        }
+
+        .btn-principal {
+            background-color: var(--cor-principal);
+            color: var(--cor-card-claro);
+        }
+
+        .btn-principal:hover {
+            background-color: var(--cor-secundaria);
+            transform: translateY(-2px);
+        }
+
+        .btn-toggle {
+            background: none;
+            color: var(--cor-principal);
+            border: 1px solid var(--cor-principal);
+            margin-top: 20px;
+        }
+
+        .btn-toggle:hover {
+            background-color: rgba(0, 123, 255, 0.1);
+        }
+
+        /* Mensagens Flash (Manter Visível) */
+        .flash-messages {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        .flash {
+            padding: 10px 20px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            font-weight: 600;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            min-width: 250px;
+            color: white; /* Cor do texto padrão para flash */
+        }
+        .flash.success { background-color: #28a745; }
+        .flash.error { background-color: #dc3545; }
+        .flash.warning { background-color: #ffc107; color: var(--cor-texto-escuro); }
+        
+        /* Footer (Limpo) */
+        footer {
+            width: 100%;
+            padding: 20px 0;
+            text-align: center;
+            margin-top: auto;
+            border-top: 1px solid #e9ecef;
+            color: var(--cor-texto-fraco);
+            font-size: 0.9em;
+        }
+        
+        /* JavaScript Toggle */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Responsividade */
+        @media (max-width: 800px) {
+            .main-container {
+                flex-direction: column;
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="flash-messages">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category if category != 'message' else 'info' }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <div class="main-container">
+        
+        <section class="apresentacao">
+            <h1>Health<span style="color: var(--cor-texto-escuro);">Sync</span></h1>
+            <h2>Seu portal de agendamentos para consultas e exames hospitalares.</h2>
+            
+            <p>
+                Bem-vindo ao sistema de gestão de saúde digital. Agende e gerencie suas consultas de forma rápida, segura e com total transparência. 
+                Nosso compromisso é com a sua saúde e comodidade.
+            </p>
+        </section>
+
+        <section class="form-area">
+            
+            <div id="login-form">
+                <h3>Acesso ao Paciente</h3>
+                <form action="{{ url_for('index') }}" method="post">
+                    <input type="hidden" name="form_type" value="login">
+                    
+                    <div class="form-group">
+                        <input type="text" name="cpf_login" placeholder="CPF (apenas números)" required maxlength="11" pattern="\d{11}">
+                    </div>
+                    
+                    <div class="form-group">
+                        <input type="password" name="senha_login" placeholder="Senha" required minlength="4">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-principal">ENTRAR</button>
+                    
+                </form>
+                <button id="show-register" class="btn btn-toggle">É seu primeiro acesso? CRIE SUA CONTA AQUI</button>
+            </div>
+
+            <div id="register-form" class="hidden">
+                <h3>Cadastro de Paciente</h3>
+                <form action="{{ url_for('index') }}" method="post">
+                    <input type="hidden" name="form_type" value="register">
+                    
+                    <div class="form-group">
+                        <input type="text" name="nome_cadastro" placeholder="Nome Completo" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <input type="text" name="cpf_cadastro" placeholder="CPF (11 dígitos)" required maxlength="11" pattern="\d{11}">
+                    </div>
+                    
+                    <div class="form-group">
+                        <input type="password" name="senha_cadastro" placeholder="Senha (mín. 4 caracteres)" required minlength="4">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-principal">CADASTRAR</button>
+                    
+                </form>
+                <button id="show-login" class="btn btn-toggle">Já sou cadastrado. FAZER LOGIN</button>
+            </div>
+            
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 HealthSync. Seu Portal de Agendamentos Hospitalares.</p>
+    </footer>
+
+    <script>
+        document.getElementById('show-register').addEventListener('click', function() {
+            document.getElementById('login-form').classList.add('hidden');
+            document.getElementById('register-form').classList.remove('hidden');
+        });
+
+        document.getElementById('show-login').addEventListener('click', function() {
+            document.getElementById('register-form').classList.add('hidden');
+            document.getElementById('login-form').classList.remove('hidden');
+        });
+    </script>
+
+</body>
+</html>

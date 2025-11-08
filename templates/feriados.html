@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Variáveis CSS (Ajustadas para Light Mode) */
+        :root {
+            --cor-principal: #007bff; 
+            --cor-secundaria: #0056b3; 
+            --cor-fundo-claro: #f4f7f9; 
+            --cor-card-claro: #ffffff; 
+            --cor-texto-escuro: #333333; 
+            --cor-texto-fraco: #6c757d; 
+            --sombra-card: 0 4px 12px rgba(0, 0, 0, 0.1); 
+            --borda-raio: 10px;
+        }
+
+        /* Estilos Globais e Header */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--cor-fundo-claro);
+            color: var(--cor-texto-escuro);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        .header {
+            background-color: var(--cor-card-claro);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--cor-principal); /* Mais destaque */
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        .header h1 {
+            color: var(--cor-principal);
+            font-size: 1.8em;
+            margin: 0;
+        }
+        .header a {
+            color: var(--cor-secundaria);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .header a:hover {
+            text-decoration: underline;
+        }
+
+        /* Layout Principal */
+        .container {
+            width: 90%;
+            max-width: 900px;
+            margin: 30px auto;
+        }
+        .card {
+            background-color: var(--cor-card-claro);
+            padding: 30px;
+            border-radius: var(--borda-raio);
+            box-shadow: var(--sombra-card);
+            margin-bottom: 30px;
+        }
+        .card h2 {
+            color: var(--cor-principal);
+            border-bottom: 1px solid #e9ecef;
+            padding-bottom: 10px;
+            margin-top: 0;
+            font-size: 1.8em;
+        }
+
+        /* Formulário de Consulta */
+        .form-group input[type="text"] {
+            width: 70%;
+            padding: 12px;
+            background-color: var(--cor-fundo-claro);
+            border: 1px solid #ced4da;
+            border-radius: var(--borda-raio);
+            color: var(--cor-texto-escuro);
+            box-sizing: border-box;
+            margin-right: 10px;
+            transition: border-color 0.3s;
+        }
+        .form-group input[type="text"]:focus {
+            border-color: var(--cor-principal);
+            outline: none;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+        }
+
+        .form-group button {
+            width: 25%;
+            padding: 12px;
+            background-color: var(--cor-principal);
+            color: white;
+            font-weight: 600;
+            border: none;
+            border-radius: var(--borda-raio);
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .form-group button:hover {
+            background-color: var(--cor-secundaria);
+        }
+
+        /* Tabela de Feriados (Mais Acessível) */
+        .feriados-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .feriados-table th, .feriados-table td {
+            border: 1px solid #e9ecef;
+            padding: 15px; /* Mais padding */
+            text-align: left;
+        }
+        .feriados-table th {
+            background-color: var(--cor-principal);
+            color: white;
+            font-weight: 700;
+        }
+        .feriados-table tr:nth-child(even) {
+            background-color: var(--cor-fundo-claro);
+        }
+        .feriados-table td:first-child {
+            color: var(--cor-secundaria);
+            font-weight: 600;
+        }
+
+        /* Mensagens Flash (Mantidas) */
+        .flash-messages {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        .flash {
+            padding: 10px 20px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            font-weight: 600;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            min-width: 250px;
+            color: white;
+        }
+        .flash.error { background-color: #dc3545; }
+        .flash.warning { background-color: #ffc107; color: var(--cor-texto-escuro); }
+    </style>
+</head>
+<body>
+
+    <div class="flash-messages">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category if category != 'message' else 'info' }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <header class="header">
+        <h1>Health<span style="color: var(--cor-texto-escuro);">Sync</span> | Feriados</h1>
+        <a href="{{ url_for('dashboard') }}">&larr; Voltar ao Painel</a>
+    </header>
+
+    <div class="container">
+        
+        <div class="card">
+            <h2>&#x1f30f; Calendário de Feriados Nacionais</h2>
+            <p style="color: var(--cor-texto-fraco);">Consulte os feriados nacionais do ano para evitar imprevistos em seus agendamentos.</p>
+
+            <form action="{{ url_for('consultar_feriados_api') }}" method="post">
+                <div class="form-group" style="display: flex;">
+                    <input type="text" name="ano_feriado" placeholder="Digite o ano (Ex: 2025)" required maxlength="4" pattern="\d{4}" value="{{ ano_consultado if ano_consultado else '' }}">
+                    <button type="submit">Buscar Feriados</button>
+                </div>
+            </form>
+
+            {% if feriados %}
+                <h3 style="color: var(--cor-texto-escuro); margin-top: 30px; font-weight: 600;">Feriados Nacionais em {{ ano_consultado }}</h3>
+                <table class="feriados-table">
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Nome do Feriado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for feriado in feriados %}
+                        <tr>
+                            <td>{{ feriado.data }}</td>
+                            <td>{{ feriado.nome }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% elif ano_consultado %}
+                <p style="color: var(--cor-texto-fraco); margin-top: 30px;">Não foram encontrados feriados nacionais para o ano {{ ano_consultado }}.</p>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</body>
+</html>
